@@ -1,0 +1,5 @@
+{"_note":"From Jr's real SAXX-201DGI U1.55 cards (OCR). UNCONFIRMED vs unit.",
+ "cases":[
+  {"name":"0.250 14F (WPS sheet)","I":17.5,"U":10.7,"V":3.94,"k":0.6,"energy":1710},
+  {"name":"0.250 14F (reference card, older)","I":16.5,"U":10.7,"V":3.94,"k":0.6,"energy":1613},
+  {"name":"0.500 F12","I":24.0,"U":11.0,"V":3.94,"k":0.6,"energy":2412}]}
