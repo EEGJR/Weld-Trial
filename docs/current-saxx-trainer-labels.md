@@ -1,0 +1,237 @@
+# Labels found in the current SAXX trainer code (decoded, UNCONFIRMED vs real unit). Use to diff against the real Axxair menu tree. Noisy: includes some help text.
+
+- A program with that name and pass already exists.
+- ADMINISTRATOR
+- ALARM 
+- ALL STOP
+- ANGLE
+- ARC GAP
+- ARC GAS FLOW RATE
+- ARC STRIKE CURRENT
+- ARC gas Head: 
+- AUTO
+- AVERAGE CURRENT
+- AVERAGE VOLTAGE
+- Active alarms
+- Add Pass
+- Administrator only
+- Alarms cleared
+- Allowed 
+- Almost no back pressure (
+- Angle (size of this level)
+- Ar 100
+- Ar 100%
+- Ar 70% He 30%
+- Ar 95% H2 5%
+- Ar 98% H2 2%
+- Arc Voltage
+- Arc gap is set to Too far.
+- Arc length
+- Arc strike
+- Bring the Magnehelic up to about 
+- Built from UA worksheet rules
+- CALIBRATION CHECK
+- CARBON STEEL
+- COUNTER   
+- Certificate EN60974-14
+- Check these
+- Comment: 
+- Cooling unit - Flow
+- Cooling unit - Presence
+- Copied as 
+- Coupon number
+- Cycle finished. Head returns to start.
+- DATE
+- Data Log File: 
+- Delete program 
+- Downslope is 
+- ELMAT
+- Electrode length
+- Enter a number.
+- Enter filter keyword here...
+- Exported to PROG/
+- External gas - maximum percentage
+- External gas - minimum flow
+- External gas - minimum percentage
+- F 12
+- FILL
+- Fast downslope (2 s)
+- Flat tip
+- Folder: 
+- From your AXXAIR receipt 2026-11-11
+- GAS LINE 2
+- GASES
+- Gas flow
+- Gas is run by the cycle now.
+- Gas volume 
+- Generator name
+- HEADS
+- HIGH CURRENT
+- HIGH PULSE TIME
+- HIGH TRAVEL SPEED
+- HOT PASS
+- HP Current
+- HP Time
+- HP Travel
+- HP current up to 
+- Hand torch current
+- High current
+- High pulse time
+- ID root tint around 
+- Inerting length
+- Internal Memory/PRACTICE
+- Internal Memory/WORK
+- Internal gas
+- Internal gas - maximum percentage
+- Internal gas - minimum flow
+- Internal gas - minimum percentage
+- Internal gas is run by the cycle now.
+- Internal gas max %
+- Internal gas min %
+- LEVEL
+- LOW TRAVEL SPEED
+- LP Current
+- LP Travel
+- Level 
+- Levels 
+- Looks consistent
+- Low pulse time
+- M10 100h120l50-80h200l50 80h120
+- M10 1h12v6l-3 4h-6l-3-4z
+- M15 4 7 12l8 8
+- M2.5 11.5 12 3.5l9.5 8H18v9h-4.5v-6h-3v6H6v-9z
+- M3.5 13c1-2.5 8-2.5 9 0
+- MANU
+- MATS
+- MODE
+- MODES
+- Magnehelic at 
+- Manual actions
+- Material grade
+- Modify mode: a change only affects that value.
+- N2 100%
+- NAME
+- NICKEL ALLOY
+- NOT connected
+- Name: 
+- Network / Wifi
+- No alarms yet.
+- No arc yet
+- Not connected
+- Not saved yet.
+- Not welded (levels end at 
+- OD TUBE
+- OD TUNGSTEN
+- OD heat tint around 
+- OPERATOR DYNAMIC
+- ORBIMAT 180 SW
+- OW 76 S
+- Only 
+- Operator dynamic
+- Orbimat 180SW Ser.Nr.: TRAINER
+- Out of range: 0 to 
+- Outside (OD) of a 
+- PART 1
+- POSTGAS TORCH
+- POSTWELDING CURRENT
+- POSTWELDING TIME
+- PPM O2
+- PREGAS TORCH
+- PREHEAT TIME
+- PURGE MAGNEHELIC
+- PURGE Pre 
+- Pass name
+- Point angle
+- Post-Purge Time
+- Post-flow is 
+- Postgas torch
+- Postwelding current
+- Postwelding time
+- Pre-Purge Time
+- Pre-purge 
+- Predicted: 
+- Preheating current
+- Printed program 
+- Printed real parameters
+- Printout copied
+- Program deleted
+- Program name
+- Programs list
+- Purge at least 
+- REAL ENERGY
+- REAL TIME
+- RETURN DELAY
+- ROOT
+- ROTATION MODE
+- Raise gas volume toward 
+- Raise post-flow toward 
+- Raise pre-flow toward 
+- Raise rotor start delay toward 
+- Read mode: nothing can be changed.
+- Recipe copied
+- Rotation axis - Current
+- Rotor Rotation Direction
+- Rotor delay
+- Rotor start delay of 
+- SATFX
+- SAVED BY
+- SAXX-201 TRAINER
+- SLOPE FUSION
+- STAINLESS STEEL
+- START
+- START POSITION
+- STEP
+- STOP: switching to downslope
+- Select the ticket text to copy
+- Shorten rotor start delay toward 
+- Smooth (continuous) rotation.
+- Speed (high pulse)
+- Speed (low pulse)
+- Speed pulsed with the current.
+- Stainless - Classic
+- TACKING AUTO
+- TACKING AUTO+FUSION
+- TITLE
+- TORCH GAS
+- TORCH GAS USED
+- TOTAL TIME
+- TRAINER      V1.0
+- TRAINER PREDICTION:
+- TRAVEL SPEED
+- TUBE
+- TUBE GAS USED
+- TUBE PURGE
+- TUBE PURGE FLOW RATE
+- TUNGSTEN ANGLE
+- TUNGSTEN FLAT TIP
+- TUNGSTEN LENGTH
+- TUNGSTEN MAT.
+- Test complete
+- Test stopped
+- The ALL STOP button was used during the cycle.
+- The last level ends at 
+- The program needs a name.
+- Time in cycle
+- Torch gas max %
+- Torch gas min %
+- Total Time
+- Total Weld Number:
+- Tube 
+- Tungsten length 
+- Tungsten type
+- UPSLOPE TIME
+- WALL THICKNESS
+- WC20 (2% Ce)
+- WELD HEAD MODEL:
+- WELD mode
+- WELDING ENERGY
+- WL15 (1.5% La)
+- Wait for the end of postgas.
+- Way too far
+- Welcome 
+- Weld Data
+- Weld head cable is Unplugged.
+- Welding Data Log File:
+- Worked out from your UA worksheet (
+- Worksheet copied
+- Wrong password
