@@ -215,13 +215,28 @@ input[type=range]{width:140px}
 .xtoast.show{opacity:1}
 @media (max-width:720px){.xt .pgrid,.xt .rcp-grid,.xt .rgrid,.xt .findings{grid-template-columns:1fr}.xt .xsecs{grid-template-columns:repeat(2,1fr)}}
 
+
+/* phone (Claude 2026-12-12) */
+#stepbar{display:none;gap:10px;align-items:center;margin-top:8px}
+#stepbar.show{display:flex}
+#stepbar button{flex:1;min-height:52px;font-size:18px;font-weight:700;border-radius:12px;border:1.5px solid #b9bec3;background:#141414;color:#fff;cursor:pointer}
+#stepbar button:disabled{opacity:.3}
+#stLbl{flex:0 0 74px;font-size:11px;line-height:1.2;color:#a9afb5;text-align:center}
+.fp{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.fp select{flex:1;min-width:200px;min-height:44px;font-size:15px;background:#141414;color:#fff;border:1.5px solid #b9bec3;border-radius:8px;padding:0 8px}
+.fp button{min-height:44px;font-size:15px;font-weight:700;border-radius:8px;border:1.5px solid #ff5b5b;background:#7a1014;color:#fff;padding:0 14px;cursor:pointer}
+@media (orientation:portrait){.wrap{padding:4px}.unit{padding:6px 6px 10px}.scrwrap{border-width:3px}}
+@media (orientation:landscape){.unit{position:relative}.scrwrap{margin:0 auto}
+ #stepbar.show{position:absolute;left:0;right:0;top:50%;transform:translateY(-35%);margin:0;padding:0 8px;justify-content:space-between;pointer-events:none}
+ #stepbar button{pointer-events:auto;flex:0 0 auto;width:min(120px,calc((100% - 600px)/2));min-height:110px;font-size:16px;background:rgba(20,20,20,.9)}
+ #stLbl{display:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="wrap">
  <div class="unit">
-  <div class="utop"><span class="badge">TRAINER</span><span>SAXX-201 · practice copy · turn your phone sideways for a bigger screen</span><span class="sp"></span><button id="pwr" class="pwr on">⏻ Main switch: ON</button></div>
+  <div class="utop"><span class="badge">TRAINER</span><span>SAXX-201 · practice copy · works upright or sideways · swipe the screen to change pages</span><span class="sp"></span><button id="pwr" class="pwr on">⏻ Main switch: ON</button></div>
   <div class="scrwrap" id="sw"><div id="scr"></div></div>
  </div>
 
@@ -290,6 +305,9 @@ input[type=range]{width:140px}
    <dt>During the weld</dt><dd>STOP goes to downslope (press it again during downslope for a fast 2 s downslope). ALL STOP shuts down right away and raises alarm 0A. Any alarm stops the weld and switches to postgas, the same as the machine.</dd>
    <dt>Energy</dt><dd>Same formula as the manual: E = 0.6 × U × I × 60 ÷ V, with U = 10 + 0.04 × I, using the pulse-averaged current and speed. For your 2 INCH AB level the trainer gives about 6,320 J/in. Your machine screen shows 6,305.</dd>
   </dl>
+  <h2 style="margin-top:14px;font-size:16px">Fault practice</h2>
+  <p style="font-size:13px;color:#a9afb5;margin:0">Raise an alarm the machine setup can't cause yet, then find it and clear it on the SAXX screen. Texts come from the SAXX-200 manual and are UNCONFIRMED on the 201.</p>
+  <div class="fp"><select id="fpSel"></select><button id="fpGo" type="button">Raise alarm</button></div>
   <h2 style="margin-top:14px;font-size:16px">Alarms you can trigger</h2>
   <table class="atbl"><thead><tr><th>Code</th><th>What the SAXX says</th><th>How to cause it here</th></tr></thead><tbody id="atbl"></tbody></table>
  </section>
@@ -6341,12 +6359,21 @@ function a0_0x18f213() {
           a0_0x5b509e()));
   }));
 function a0_0x47a3ae() {
-  const _0xe08473 = a0_0x403bfd,
-    _0x431afa = a0_0x19291b("sw")["clientWidth"],
-    _0x5a440a = _0x431afa / 0x258;
-  ((a0_0x19291b("scr")["style"]["transform"] = "scale(" + _0x5a440a + ")"),
-    (a0_0x19291b("sw")["style"]["height"] = 0x177 * _0x5a440a + 0xc + "px"));
+  // Phone fit (Claude 2026-12-12): portrait = full width; landscape = as big as fits the screen height.
+  const sw = a0_0x19291b("sw");
+  sw.style.width = "";
+  const land = window.innerWidth > window.innerHeight;
+  let s = sw.clientWidth / 600;
+  if (land) {
+    const top = sw.getBoundingClientRect().top + window.scrollY;
+    const avail = window.innerHeight - Math.min(top, 70) - 18;
+    s = Math.min(s, avail / 375);
+    sw.style.width = 600 * s + 12 + "px";
+  }
+  a0_0x19291b("scr").style.transform = "scale(" + s + ")";
+  sw.style.height = 375 * s + 12 + "px";
 }
+window.addEventListener("orientationchange", () => setTimeout(() => window.dispatchEvent(new Event("resize")), 250));
 window["addEventListener"]("resize", () => {
   const _0x1aed71 = a0_0x403bfd;
   (a0_0x47a3ae(), a0_0x626e63["redraw"]());
@@ -10337,6 +10364,60 @@ const a0_0x3567b3 = { sel: null, lastPi: null, sig: "" },
       (a0_0x3567b3["sig"] = ""),
       a0_0x626e63["maybe"](!![]));
   }));
+
+/* ---- Phone step bar, swipe, fault practice (Claude 2026-12-12) ---- */
+(function () {
+  const sw = document.getElementById("sw"),
+    scr = document.getElementById("scr");
+  const bar = document.createElement("div");
+  bar.id = "stepbar";
+  bar.innerHTML =
+    '<button id="stBack" type="button">&#9664; Back</button><span id="stLbl">swipe the screen or tap</span><button id="stNext" type="button">Next &#9654;</button>';
+  sw.after(bar);
+  const live = (a) => scr.querySelector('[data-a="' + a + '"]:not([disabled])');
+  const go = (a) => {
+    const b = live(a);
+    if (b) a0_0x153e56(a, b.dataset.x, b);
+  };
+  document.getElementById("stBack").onclick = () => go("pprev");
+  document.getElementById("stNext").onclick = () => go("pnext");
+  const upd = () => {
+    const has = scr.querySelector('[data-a="pprev"],[data-a="pnext"]');
+    bar.classList.toggle("show", !!has);
+    document.getElementById("stBack").disabled = !live("pprev");
+    document.getElementById("stNext").disabled = !live("pnext");
+  };
+  new MutationObserver(upd).observe(scr, { childList: true, subtree: true });
+  upd();
+  let sx = 0, sy = 0, st = 0;
+  scr.addEventListener("touchstart", (e) => {
+    const t = e.touches[0];
+    sx = t.clientX; sy = t.clientY; st = Date.now();
+  }, { passive: true });
+  scr.addEventListener("touchend", (e) => {
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && Date.now() - st < 800)
+      go(dx < 0 ? "pnext" : "pprev");
+  }, { passive: true });
+  // Fault practice: raise any alarm the machine setup can't cause yet.
+  const sel = document.getElementById("fpSel");
+  if (sel) {
+    Object.entries(a0_0x151c2e)
+      .filter(([, v]) => /^Not simulated/.test(v[2]))
+      .forEach(([k, v]) => {
+        const o = document.createElement("option");
+        o.value = k; o.textContent = k + "  " + v[0];
+        sel.appendChild(o);
+      });
+    document.getElementById("fpGo").onclick = () => {
+      if (!a0_0x4bd0fd.pwr) return;
+      a0_0x3d2dc4(sel.value);
+      a0_0x396f0b && a0_0x396f0b();
+      a0_0x5b509e();
+      sw.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+  }
+})();
 
 </script>
 <a href="../" class="hubhome" style="position:fixed;right:10px;bottom:12px;z-index:2147483000;background:rgba(40,43,47,.92);color:#fff;border:1px solid #666;border-radius:16px;padding:7px 12px;font:600 13px Arial,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">⌂ Machines</a>
