@@ -230,6 +230,62 @@ input[type=range]{width:140px}
  #stepbar.show{position:absolute;left:0;right:0;top:50%;transform:translateY(-35%);margin:0;padding:0 8px;justify-content:space-between;pointer-events:none}
  #stepbar button{pointer-events:auto;flex:0 0 auto;width:min(120px,calc((100% - 600px)/2));min-height:110px;font-size:16px;background:rgba(20,20,20,.9)}
  #stLbl{display:none}}
+/* side rail + drawer + weld doctor (Claude 2026-12-12) */
+body{padding-right:58px}
+#rail{position:fixed;right:0;top:0;bottom:0;width:58px;z-index:50;background:#141517;border-left:1px solid #33373c;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:2px;padding:4px 3px;overflow-y:auto}
+#rail .rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border:0;border-radius:10px;background:transparent;color:#cfd3d7;cursor:pointer;text-decoration:none;font:inherit;padding:2px 0}
+#rail .rb i{font-style:normal;font-size:20px;line-height:22px}
+#rail .rb span{font-size:9.5px;letter-spacing:.2px}
+#rail .rb.on{background:#7a1014;color:#fff}
+#rail .rb:active{background:#2a2d31}
+#drawer{position:fixed;top:0;bottom:0;right:58px;width:min(560px,calc(100vw - 58px));z-index:49;background:#1b1c1e;border-left:1px solid #3b3e42;box-shadow:-12px 0 30px rgba(0,0,0,.55);transform:translateX(calc(100% + 70px));transition:transform .22s ease;display:flex;flex-direction:column}
+body.dw-open #drawer{transform:none}
+.dwhead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:2px solid #d8141c;font-size:17px}
+.dwhead b{flex:1}
+#dwClose{width:44px;height:40px;border-radius:10px;border:1px solid #666;background:#2a2d31;color:#fff;font-size:18px;cursor:pointer}
+.dwbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px}
+.dwbody .dwsec{display:none;margin:0}
+.dwbody .dwsec.on{display:block}
+@media (orientation:landscape){
+ body{padding-right:48px}
+ #rail{width:48px;gap:0}
+ #rail .rb{min-height:40px}
+ #rail .rb span{display:none}
+ #drawer{right:48px;width:min(520px,calc(100vw - 48px))}
+}
+/* weld doctor */
+#doctor h2 small{display:block}
+.dtabs{display:flex;gap:8px;margin:6px 0 10px}
+.dtab{flex:1;min-height:44px;border-radius:10px;border:1.5px solid #555;background:#141414;color:#cfd3d7;font-size:15px;font-weight:700;cursor:pointer}
+.dtab.on{border-color:#d8141c;color:#fff;background:#2a1416}
+.dq{font-size:15px;margin:4px 0 8px;color:#e9ebee}
+.dlist{display:flex;flex-direction:column;gap:6px}
+.dopt{display:block;width:100%;text-align:left;min-height:46px;padding:10px 12px;margin:6px 0 0;border-radius:10px;border:1.5px solid #4a4e54;background:#232527;color:#fff;font-size:15px;cursor:pointer}
+.dopt:active{background:#2f3236}
+.dopt.ok{border-color:#3fbf6a;background:#13301d}
+.dopt.bad{border-color:#e0322c;background:#3a1414}
+.dlink{background:none;border:0;color:#57a8ff;font-size:14px;padding:10px 0;cursor:pointer}
+.dhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.dhead b{flex:1;font-size:15px}
+.dpos{font-size:12px;color:#a9afb5}
+.dcard{background:#232527;border:1px solid #3b3e42;border-radius:12px;padding:12px;margin:6px 0}
+.dcard h3{margin:2px 0 6px;font-size:17px}
+.dcard h4{margin:10px 0 4px;font-size:13px;color:#a9afb5;text-transform:uppercase;letter-spacing:.5px}
+.dcard ul{margin:4px 0;padding-left:20px}
+.dcard li{margin:3px 0;font-size:14.5px}
+.dfix{border-color:#3fbf6a}
+.dk{font-size:11px;letter-spacing:1px;color:#a9afb5;font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dstep{font-size:15px;color:#f3d20f;margin:2px 0}
+.dnote{font-size:13px;color:#a9afb5;margin:8px 0 0}
+.dkey{margin-top:8px}
+.dnav{display:flex;gap:10px;margin-top:10px}
+.dnb{flex:1;min-height:52px;border-radius:12px;border:1.5px solid #b9bec3;background:#141414;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.dnb:disabled{opacity:.3}
+.dfoot{font-size:12px;color:#a9afb5;margin-top:14px}
+.tg{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;letter-spacing:.3px}
+.tg-jr{background:#13301d;color:#6fe08f;border:1px solid #3fbf6a}
+.tg-math{background:#122236;color:#8cc4ff;border:1px solid #57a8ff}
+.tg-check{background:#33290c;color:#f3d20f;border:1px solid #c9a400}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
 </head>
@@ -10421,5 +10477,334 @@ const a0_0x3567b3 = { sel: null, lastPi: null, sig: "" },
 
 </script>
 <a href="../" class="hubhome" style="position:fixed;right:10px;bottom:12px;z-index:2147483000;background:rgba(40,43,47,.92);color:#fff;border:1px solid #666;border-radius:16px;padding:7px 12px;font:600 13px Arial,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.4)">⌂ Machines</a>
+<script>
+/* Weld doctor answer key (Claude 2026-12-12).
+   Source: OVNI round "saxx-tuning-playbook" r1+r2 (Claude, ChatGPT, Gemini) merged report, Drive "Hive chats".
+   Tags: JR = from Jr's own coupons. MATH = worked out from Jr's numbers. CHECK = needs checking on coupons / WPS / manual.
+   Nothing here is from a manual page yet. Always qualify against the shop WPS. */
+const DOC_COMMON = {
+  setup: {
+    t: "check", h: "1. Setup first (no coupon)",
+    items: ["Square cut, clean tube, no gap, no high-low", "Same heat number both sides", "Fresh tungsten, arc gap set, centered on the seam", "Head and tube cool, same starting temp as last coupon", "Mark 12 o'clock, start spot and travel direction"],
+    note: "If any of these was off, fix it and rerun the same program before touching amps."
+  },
+  purge: {
+    t: "check", h: "2. Purge (no coupon)",
+    items: ["Vent clear, no leaks, tape tight", "Read the Magnehelic with the joint taped, write it down", "Oxygen meter if you have one: pressure and oxygen are two different readings"],
+    note: "Purge is locked once you strike. Any purge change is for the NEXT coupon."
+  },
+  rerun: {
+    t: "check", h: "3. Rerun the baseline once if results act weird",
+    items: ["Same master program, nothing changed", "If the defect moves to a different clock spot, it's setup, gas or material, not the program"],
+    note: "Then change ONE thing, on the affected levels only."
+  }
+};
+
+const DOCTOR = [
+  { id: "topod", name: "Top OD concave (sunken at 12)", see: /OD may look sunken|top.*concav|sunken/i,
+    cards: ["setup", "purge",
+      { t: "ask", h: "What did the gauge read?", opts: [
+        { l: "Purge low or leaking", go: "topod-purge" },
+        { l: "Purge good", go: "topod-amps" }] }],
+    outs: {
+      "topod-purge": { lever: "Raise purge on the next coupon", step: "+0.1\" w.c. (about 27 to 30 CFH at 0.4\" on your 1/4\" vent)", tag: "CHECK / MATH",
+        watch: ["Bottom ID: more pressure helps the top and hurts the bottom"], notIf: ["Top OD fine but bottom ID concave with bulged OD: purge is already high"] },
+      "topod-amps": { lever: "Peak -2 A on the top levels only", step: "-2 A peak (about -3% on EG 3 level 1)", tag: "JR",
+        watch: ["Thin ID or lost penetration at 12", "Too much inward reinforcement"], notIf: ["ID already thin at 12", "Defect follows fit-up or a root gap"] } } },
+
+  { id: "botid", name: "Bottom ID concave / suck-back (6 o'clock)", see: /suck-back|ID concave/i,
+    cards: ["setup", "purge",
+      { t: "ask", h: "Cut it. At 6 o'clock, how does the ID and OD look?", opts: [
+        { l: "ID narrow, OD flat or normal", go: "botid-cold" },
+        { l: "ID wide, OD bulged", go: "botid-hot" },
+        { l: "ID normal width, OD bulged", go: "botid-press" }] }],
+    outs: {
+      "botid-cold": { lever: "Background +2 A on the bottom levels, peak unchanged", step: "+2 A background (proven on your 6\")", tag: "JR",
+        watch: ["OD getting heavy at the bottom", "Concavity actually filling in"], notIf: ["Root already wide", "It changes with purge while width stays the same", "High-low or gap at that spot"] },
+      "botid-hot": { lever: "Don't add heat. Lower purge next coupon, or background -2 A on the bottom", step: "-2 A background or -0.1\" w.c. purge", tag: "CHECK (AIs split which first)",
+        watch: ["Lost penetration", "Top going concave if purge went down"], notIf: ["ID is narrow: that's the cold case"] },
+      "botid-press": { lever: "Lower purge on the next coupon", step: "-0.1\" w.c. (about 30 to 27 CFH at 0.5\" on 1/4\" vent)", tag: "CHECK / MATH",
+        watch: ["Top going concave"], notIf: ["Gauge was steady and in range"] } } },
+
+  { id: "thinid", name: "Thin or narrow ID (root)", see: /Thin or broken root|No penetration|thin/i,
+    cards: ["setup",
+      { t: "check", h: "Confirm it's really narrow", items: ["Measure root WIDTH, not height. Low but wide enough is a different problem", "Thin on one side only = tungsten alignment or fit-up, not amps", "Pulses unequal? Try equal timing first, by itself"] },
+      { t: "ask", h: "How is the OD?", opts: [
+        { l: "OD normal", go: "thinid-bg" },
+        { l: "OD already fat", go: "thinid-bal" }] }],
+    outs: {
+      "thinid-bg": { lever: "Equal pulses, then background +3 A", step: "+3 A background (avg +1.5 A)", tag: "JR / MATH",
+        watch: ["Fatter OD", "Top going concave"], notIf: ["New heat number", "Isolated dropout or alignment problem"] },
+      "thinid-bal": { lever: "Peak +4 A / background -4 A (average stays the same)", step: "e.g. EG 3 L1 67/32 -> 71/28, still 49.5 A avg", tag: "JR / MATH",
+        watch: ["Top going concave", "Equal average is not proof of equal heat input"], notIf: ["Pulse times unequal (then the average moves)"] } } },
+
+  { id: "wideid", name: "Wide ID", see: /oversized bead|wide/i,
+    cards: ["setup",
+      { t: "check", h: "Where is it wide?", items: ["Only at the tie-in or start: use those entries, not this one", "Getting wider around the tube = heat build-up", "All 360: lower all levels together"] },
+      { t: "ask", h: "How is the OD?", opts: [
+        { l: "OD fat too", go: "wideid-bg" },
+        { l: "OD good", go: "wideid-pk" }] }],
+    outs: {
+      "wideid-bg": { lever: "Background -2 A on the wide levels", step: "-2 A background", tag: "CHECK",
+        watch: ["Lost penetration at the coldest spot (start of L1, tie-in)"], notIf: ["Only height is the problem"] },
+      "wideid-pk": { lever: "Peak -2 A on the wide levels", step: "-2 A peak (test against background -2 on another coupon)", tag: "CHECK",
+        watch: ["Lost penetration at the coldest spot"], notIf: ["Wide only at tie-in or start"] } } },
+
+  { id: "fatod", name: "Fat / convex OD", see: /drop-through|convex/i,
+    cards: ["setup",
+      { t: "check", h: "Before amps", items: ["Arc gap and tungsten first (long gap = wide OD)", "Separate OD width from OD height", "Bulged at 6 or tie-in = purge, not width"] },
+      { t: "ask", h: "How is the ID?", opts: [
+        { l: "ID fine", go: "fatod-bg" },
+        { l: "ID thin too", go: "fatod-bal" }] }],
+    outs: {
+      "fatod-bg": { lever: "Background -2 A", step: "-2 A background (your .27/.32 coupon points to background)", tag: "CHECK",
+        watch: ["Thin ID", "Undercut, ripple shape"], notIf: ["Blunt tungsten, arc gap changed, new heat number"] },
+      "fatod-bal": { lever: "Peak +4 A / background -4 A", step: "average unchanged with equal pulses", tag: "JR / MATH",
+        watch: ["Top going concave"], notIf: ["Unequal pulse times"] } } },
+
+  { id: "bore", name: "Metal hanging in the bore at the top (ID convex)", see: /sags in|extra convex ID/i,
+    cards: ["setup", "purge"],
+    outs: { "bore": { lever: "Gauge purge; if good, peak -2 A on the top levels", step: "-2 A peak, or more purge next coupon if it was low", tag: "CHECK",
+      watch: ["Thin ID"], notIf: ["Purge low: fix that first", "High-low, gap or wrong wall programmed"] } } },
+
+  { id: "ripple", name: "Ripples too far apart", see: /ripple/i,
+    cards: [{ t: "check", h: "Before pulse times", items: ["Continuous travel? (step travel works differently)", "Speed right, rotor not slipping"] }],
+    outs: { "ripple": { lever: "Shorten both pulses equally, .35/.35 -> .25/.25", step: "about 28.6% tighter spacing, same average amps", tag: "JR / MATH",
+      watch: ["ID width and penetration, especially on thicker wall"], notIf: ["Step travel", "Uneven rotation or wrong speed"] } } },
+
+  { id: "hottie", name: "Hot or concave tie-in", see: /tie-in/i,
+    cards: ["purge",
+      { t: "ask", h: "How does the tie-in look?", opts: [
+        { l: "Sunken, wide or hot (no bulge)", go: "hottie-amps" },
+        { l: "Bulged out, pinhole or blown out", go: "hottie-press" }] }],
+    outs: {
+      "hottie-amps": { lever: "Overlap 5 A, then downslope on a separate coupon", step: "overlap 5 A (direction: down for hot is CHECK); downslope 9.1 -> 6.0 -> 4.5 s", tag: "JR (step) / CHECK (direction)",
+        watch: ["Cold line", "Crater crack when downslope gets short"], notIf: ["Start spot already too wide", "Overlap too long"] },
+      "hottie-press": { lever: "Less purge flow or a bigger vent, next coupon", step: "-0.1\" w.c.", tag: "CHECK / MATH",
+        watch: ["Top going concave"], notIf: ["Gauge stayed steady through the tie-in"] } } },
+
+  { id: "coldtie", name: "Cold line at the tie-in", see: /cold/i,
+    cards: [{ t: "check", h: "Where does the line sit?", items: ["Past where the overlap ends = overlap too short, not amps", "Check the original start had penetration"] }],
+    outs: { "coldtie": { lever: "Overlap 5 A (up), then overlap length or angle", step: "5 A (direction up is CHECK). Old +2 A only if 5 is too much", tag: "JR / CHECK",
+      watch: ["Tie-in going wide, hot or bulged"], notIf: ["Oxidation or a surface mark, not a cold line"] } } },
+
+  { id: "start", name: "Wide start spot", see: /start/i,
+    cards: [{ t: "check", h: "First", items: ["When does rotation really start: during upslope or after preheat?", "Arc gap and tungsten clean"] }],
+    outs: { "start": { lever: "Upslope 1.5 -> 1.0 s, then preheat about 43 A on a separate coupon", step: "43 A came from one size (which one is CHECK)", tag: "JR",
+      watch: ["No penetration at the start", "Cold start still visible after overlap"], notIf: ["Travel delay is a separate setting"] } } },
+
+  { id: "crater", name: "Crater crack", see: /crater/i,
+    cards: [],
+    outs: { "crater": { lever: "Longer downslope, back toward 7 s", step: "+1 to +2 s per try", tag: "JR / CHECK",
+      watch: ["Hot tie-in coming back"], notIf: ["Crack runs away from the crater or repeats: stop, check material and restraint"] } } },
+
+  { id: "odcolor", name: "OD color", see: /color|tint/i,
+    cards: [],
+    outs: { "odcolor": { lever: "Not amps. Seals and leaks, then prepurge and postflow, then head flow", step: "no verified number (Gemini: +5 s postflow if only at tie-in)", tag: "CHECK",
+      watch: ["Color at one spot = local leak", "Too much head flow can pull in air"], notIf: ["Only the ID is colored"] } } },
+
+  { id: "idcolor", name: "ID color / sugaring", see: /sugar|oxid/i,
+    cards: [],
+    outs: { "idcolor": { lever: "Not amps. Fix leaks, longer prepurge, check with an oxygen meter", step: "purge until the meter meets your WPS", tag: "CHECK",
+      watch: ["Good pressure does not prove low oxygen"], notIf: ["Oxygen is good: check dirty tube, wet hose, argon"] } } },
+
+  { id: "undercut", name: "Undercut", see: /undercut/i,
+    cards: [{ t: "check", h: "First", items: ["Arc gap and centering", "One edge only = alignment or high-low, not amps"] }],
+    outs: { "undercut": { lever: "Peak -2 A", step: "-2 A peak", tag: "CHECK",
+      watch: ["Thin ID, both toes"], notIf: ["One edge only", "High-low", "Irregular travel"] } } },
+
+  { id: "highlow", name: "High-low / misalignment", see: /high-low|misalign/i,
+    cards: [],
+    outs: { "highlow": { lever: "Stop tuning. Refit: re-face, re-align, round the tube, check collets and tacks", step: "zero amp change", tag: "CHECK (limit = ASME BPE / your WPS)",
+      watch: ["Tungsten tracking the seam all the way around"], notIf: ["Only uneven reinforcement"] } } }
+];
+
+/* ---- Side rail + drawer, Weld doctor, Quiz (Claude 2026-12-12) ---- */
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const wrap = document.querySelector(".wrap");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  /* ---------- Weld doctor section ---------- */
+  const doc = document.createElement("section");
+  doc.className = "card"; doc.id = "doctor";
+  doc.innerHTML =
+    '<h2>Weld doctor <small style="font-size:12px;color:#9ba1a8;font-weight:400">what you see on the coupon → what to change</small></h2>' +
+    '<div class="dtabs"><button type="button" class="dtab on" data-m="fix">Fix my weld</button><button type="button" class="dtab" data-m="quiz">Quiz me</button></div>' +
+    '<div id="dBody"></div>' +
+    '<p class="dfoot">From your 3-AI tuning playbook. <span class="tg tg-jr">JR</span> your coupons · <span class="tg tg-math">MATH</span> from your numbers · <span class="tg tg-check">CHECK</span> not proven yet. Starting points only: qualify on coupons and your WPS.</p>';
+  const tagHtml = (t) => String(t).split("/").map((x) => x.trim()).map((x) => {
+    const k = /^JR/.test(x) ? "jr" : /^MATH/.test(x) ? "math" : "check";
+    return '<span class="tg tg-' + k + '">' + esc(x) + "</span>";
+  }).join(" ");
+
+  let mode = "fix", sym = null, path = [], idx = 0, outKey = null;
+  const cardsOf = (s) => s.cards.map((c) => (typeof c === "string" ? DOC_COMMON[c] : c));
+  function fixCard(o) {
+    return '<div class="dcard dfix"><div class="dk">THE FIX ' + tagHtml(o.tag) + "</div><h3>" + esc(o.lever) + "</h3>" +
+      '<p class="dstep">' + esc(o.step) + "</p>" +
+      "<h4>Watch for</h4><ul>" + o.watch.map((w) => "<li>" + esc(w) + "</li>").join("") + "</ul>" +
+      "<h4>Not this fix if</h4><ul>" + o.notIf.map((w) => "<li>" + esc(w) + "</li>").join("") + "</ul>" +
+      '<p class="dnote">Change ONE thing. Log: coupon, program, size/wall, heat #s, gauge, the change (old → new), ID/OD at 12-3-6-9, KEEP / REVERT / RETEST.</p></div>';
+  }
+  function renderFix() {
+    const b = $("dBody");
+    if (!sym) {
+      b.innerHTML = '<p class="dq">What do you see on the coupon?</p><div class="dlist">' +
+        DOCTOR.map((s, i) => '<button type="button" class="dopt" data-s="' + i + '">' + esc(s.name) + "</button>").join("") + "</div>" +
+        '<button type="button" class="dlink" id="dAuto">Use the trainer\'s Weld result</button>';
+      return;
+    }
+    const cards = cardsOf(sym);
+    const total = cards.length + 1;
+    let html = '<div class="dhead"><button type="button" class="dlink" data-a="reset">‹ All problems</button><b>' + esc(sym.name) + '</b><span class="dpos">' + (idx + 1) + " / " + total + "</span></div>";
+    if (idx < cards.length) {
+      const c = cards[idx];
+      if (c.t === "ask") {
+        html += '<div class="dcard"><h3>' + esc(c.h) + "</h3>" + c.opts.map((o) => '<button type="button" class="dopt" data-go="' + o.go + '">' + esc(o.l) + "</button>").join("") + "</div>";
+      } else {
+        html += '<div class="dcard"><h3>' + esc(c.h) + "</h3><ul>" + c.items.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" + (c.note ? '<p class="dnote">' + esc(c.note) + "</p>" : "") + "</div>";
+      }
+    } else {
+      const k = outKey || Object.keys(sym.outs)[0];
+      html += fixCard(sym.outs[k]);
+    }
+    const isAsk = idx < cards.length && cards[idx].t === "ask";
+    html += '<div class="dnav"><button type="button" class="dnb" data-a="back"' + (idx === 0 ? " disabled" : "") + '>◀ Back</button><button type="button" class="dnb" data-a="next"' + (idx >= cards.length || isAsk ? " disabled" : "") + ">Next ▶</button></div>";
+    b.innerHTML = html;
+  }
+  function pick(i) { sym = DOCTOR[i]; idx = 0; outKey = null; renderFix(); const d = document.getElementById("dwBody"); if (d) d.scrollTop = 0; }
+
+  /* quiz */
+  let q = null, score = 0, asked = 0;
+  function allOuts() {
+    const a = [];
+    DOCTOR.forEach((s) => {
+      const cards = cardsOf(s);
+      const ask = cards.find((c) => c.t === "ask");
+      Object.keys(s.outs).forEach((k) => {
+        const opt = ask ? ask.opts.find((o) => o.go === k) : null;
+        a.push({ s, k, o: s.outs[k], clue: opt ? opt.l : "" });
+      });
+    });
+    return a;
+  }
+  function newQ() {
+    const all = allOuts();
+    const right = all[Math.floor(Math.random() * all.length)];
+    const pool = all.filter((x) => x.o.lever !== right.o.lever);
+    const ch = [right];
+    while (ch.length < 3 && pool.length) ch.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    ch.sort(() => Math.random() - 0.5);
+    q = { right, ch, done: false };
+  }
+  function renderQuiz() {
+    if (!q) newQ();
+    const r = q.right;
+    let html = '<div class="dhead"><b>Quiz</b><span class="dpos">' + score + " / " + asked + "</span></div>" +
+      '<div class="dcard"><div class="dk">ON THE COUPON</div><h3>' + esc(r.s.name) + "</h3>" + (r.clue ? '<p class="dstep">' + esc(r.clue) + "</p>" : "") +
+      '<p class="dq">Setup and purge are checked and good. What do you change first?</p>' +
+      q.ch.map((c, i) => {
+        let cls = "dopt";
+        if (q.done) cls += c === r ? " ok" : i === q.pickI ? " bad" : "";
+        return '<button type="button" class="' + cls + '" data-qi="' + i + '"' + (q.done ? " disabled" : "") + ">" + esc(c.o.lever) + "</button>";
+      }).join("") + "</div>";
+    if (q.done) html += '<div class="dkey"><div class="dk">ANSWER KEY ' + (q.ch[q.pickI] === r ? "✔ right" : "✘ not that one") + "</div>" + fixCard(r.o) + "</div>";
+    html += '<div class="dnav"><button type="button" class="dnb" data-a="qnext"' + (q.done ? "" : " disabled") + ">Next question ▶</button></div>";
+    $("dBody").innerHTML = html;
+  }
+  function render() { mode === "fix" ? renderFix() : renderQuiz(); }
+  const top = () => { const d = document.getElementById("dwBody"); if (d) d.scrollTop = 0; };
+
+  doc.addEventListener("click", (e) => {
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.m) { mode = t.dataset.m; doc.querySelectorAll(".dtab").forEach((x) => x.classList.toggle("on", x === t)); return render(); }
+    if (t.dataset.s != null) return pick(+t.dataset.s);
+    if (t.dataset.go) { outKey = t.dataset.go; idx = cardsOf(sym).length; renderFix(); return top(); }
+    if (t.dataset.qi != null) { q.done = true; q.pickI = +t.dataset.qi; asked++; if (q.ch[q.pickI] === q.right) score++; return renderQuiz(); }
+    if (t.id === "dAuto") return autoPick();
+    const a = t.dataset.a;
+    if (a === "reset") { sym = null; return renderFix(); }
+    if (a === "next") { idx++; renderFix(); return top(); }
+    if (a === "back") { if (idx >= cardsOf(sym).length) outKey = null; idx = Math.max(0, idx - 1); renderFix(); return top(); }
+    if (a === "qnext") { newQ(); renderQuiz(); return top(); }
+  });
+  function autoPick() {
+    const f = $("findings"), v = $("verdict");
+    const txt = (f ? f.textContent : "") + " " + (v ? v.textContent : "");
+    const i = DOCTOR.findIndex((s) => s.see && s.see.test(txt));
+    if (/Looks consistent/.test(txt) || i < 0) {
+      $("dBody").insertAdjacentHTML("afterbegin", '<p class="dnote">The Weld result shows no defect for this program. Pick what you see on your real coupon.</p>');
+      return;
+    }
+    pick(i);
+  }
+  // swipe inside the doctor = Back / Next
+  let sx = 0, sy = 0;
+  doc.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  doc.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+    const b = doc.querySelector('.dnb[data-a="' + (dx < 0 ? (mode === "quiz" ? "qnext" : "next") : "back") + '"]:not([disabled])');
+    if (b) b.click();
+  }, { passive: true });
+
+  /* ---------- Faults section (moved out of Help) ---------- */
+  const faults = document.createElement("section");
+  faults.className = "card"; faults.id = "faults";
+  const guide = document.querySelector("section.guide");
+  if (guide) {
+    const h = [...guide.querySelectorAll("h2")].filter((x) => /Fault practice|Alarms you can trigger/.test(x.textContent));
+    if (h.length) {
+      let n = h[0]; const move = [];
+      while (n) { move.push(n); n = n.nextElementSibling; }
+      move.forEach((m) => faults.appendChild(m));
+      faults.firstElementChild.style.marginTop = "0";
+    }
+  }
+
+  /* ---------- Rail + drawer ---------- */
+  const secs = [
+    ["setup", "⚙", "Setup", document.querySelector('section[aria-labelledby="sh"]')],
+    ["result", "◎", "Result", $("result")],
+    ["recipe", "☰", "Recipe", $("recipe")],
+    ["purge", "≋", "Purge", $("cheat")],
+    ["doctor", "✚", "Doctor", doc],
+    ["faults", "⚠", "Faults", faults],
+    ["print", "⎙", "Printer", document.querySelector('section[aria-labelledby="ph"]')],
+    ["help", "?", "Help", guide]
+  ].filter((s) => s[3]);
+  const drawer = document.createElement("aside");
+  drawer.id = "drawer"; drawer.setAttribute("aria-hidden", "true");
+  drawer.innerHTML = '<div class="dwhead"><b id="dwTitle"></b><button type="button" id="dwClose" aria-label="Close">✕</button></div><div class="dwbody" id="dwBody"></div>';
+  const rail = document.createElement("nav");
+  rail.id = "rail";
+  const home = document.querySelector("a.hubhome");
+  rail.innerHTML = (home ? '<a class="rb" href="' + home.getAttribute("href") + '"><i>⌂</i><span>Machines</span></a>' : "") +
+    secs.map((s) => '<button type="button" class="rb" data-sec="' + s[0] + '"><i>' + s[1] + "</i><span>" + s[2] + "</span></button>").join("");
+  if (home) home.remove();
+  document.body.append(drawer, rail);
+  const body = $("dwBody");
+  secs.forEach((s) => { s[3].classList.add("dwsec"); s[3].dataset.sec = s[0]; body.appendChild(s[3]); });
+  // leftover footer text stays in the page
+  let open = null;
+  function show(k) {
+    open = k === open ? null : k;
+    document.body.classList.toggle("dw-open", !!open);
+    drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    secs.forEach((s) => s[3].classList.toggle("on", s[0] === open));
+    rail.querySelectorAll(".rb[data-sec]").forEach((b) => b.classList.toggle("on", b.dataset.sec === open));
+    if (open) { $("dwTitle").textContent = secs.find((s) => s[0] === open)[2]; body.scrollTop = 0; if (open === "doctor") render(); }
+    window.dispatchEvent(new Event("resize"));
+  }
+  rail.addEventListener("click", (e) => { const b = e.target.closest("button.rb"); if (b) show(b.dataset.sec); });
+  $("dwClose").onclick = () => show(open);
+  window.trainerShow = show;
+  // after Fault practice raises an alarm, close the drawer so the screen is visible
+  const fp = $("fpGo"); if (fp) fp.addEventListener("click", () => { if (open) show(open); });
+  render();
+})();
+
+</script>
 </body>
 </html>
