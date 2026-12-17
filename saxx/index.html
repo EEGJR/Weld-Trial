@@ -5794,7 +5794,12 @@ function a0_0x19cb2c() {
   if (a0_0x4bd0fd["view"] === "boot") {
     a0_0x4bd0fd["boot"] += _0x28f9a1;
     if (a0_0x4bd0fd["boot"] > 1.4) {
-      a0_0x4bd0fd["view"] = "ident";
+      // No password at power-on (Jr 2026-12-16): start logged in as WELDER. Log off still shows Identification.
+      if (a0_0x4bd0fd["user"] == null) {
+        const _wi = a0_0x331c54["users"].findIndex((u) => u.n === "WELDER");
+        a0_0x4bd0fd["user"] = _wi >= 0 ? _wi : 0;
+      }
+      a0_0x4bd0fd["view"] = "index";
       if (a0_0x331c54["setup"]["volt"] < 0x5e) a0_0x3d2dc4("1B");
       else {
         if (a0_0x331c54["setup"]["volt"] > 0x109) a0_0x3d2dc4("1C");
